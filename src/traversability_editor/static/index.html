@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traversability editor</title>
+  <link rel="stylesheet" href="editor.css">
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="title">Traversability editor</h1>
+      <div id="map-name"></div>
+    </div>
+    <button id="save" class="primary" disabled>Save revision</button>
+  </header>
+  <main>
+    <section id="viewport" aria-label="Patch map">
+      <canvas id="map" aria-label="Select traversability patches"></canvas>
+      <div class="map-tools">
+        <div role="group" aria-label="Camera controls">
+          <button id="top" aria-pressed="true">Top</button>
+          <button id="tilted" aria-pressed="false">Tilted</button>
+          <button id="fit">Fit</button>
+          <button id="pan" aria-pressed="false">Pan</button>
+          <button id="orbit" aria-pressed="false" hidden title="Drag the map to rotate, or use the arrow keys here">Orbit</button>
+        </div>
+        <div role="group" aria-label="Map layers">
+          <button id="show-map" aria-pressed="true" disabled>Traversability</button>
+          <button id="show-cloud" aria-pressed="false" disabled>Point cloud</button>
+        </div>
+      </div>
+      <output id="hover" class="coordinates"></output>
+      <output id="cloud-status" class="coordinates" aria-live="polite"></output>
+    </section>
+    <aside id="controls" aria-label="Edit controls">
+      <section>
+        <h2>Height</h2>
+        <div class="fields">
+          <label>Center, m <input id="level" type="number" step="0.05"></label>
+          <label>Width, m <input id="band" type="number" step="0.05" min="0.01" value="0.40"></label>
+        </div>
+        <input id="level-slider" type="range" aria-label="Height center" step="0.01">
+        <button id="all" aria-pressed="false">Show all heights</button>
+      </section>
+      <section id="edit-controls">
+        <h2>Selection <output id="count">0</output></h2>
+        <p>Click a patch or drag a box. Shift adds and Alt subtracts.</p>
+        <p>In Top or Tilted view, click a gap or box it in. Any marking color fills the selected empty cells.</p>
+        <p id="tilted-fill-help" hidden>New patches use the average height of the other patches selected for this mark.</p>
+        <div class="actions">
+          <button id="normal"><i class="normal"></i>Mark Normal</button>
+          <button id="terrain"><i class="terrain"></i>Mark Terrain only</button>
+          <button id="block"><i class="blocked"></i>Mark blocked</button>
+          <button id="delete"><i class="delete"></i>Delete patches</button>
+        </div>
+        <div class="row">
+          <button id="clear">Clear</button>
+          <button id="undo">Undo edit</button>
+        </div>
+      </section>
+      <section class="results" id="edit-results">
+        <h2>Revision</h2>
+        <output id="patch-budget"></output>
+        <output id="status" aria-live="polite">Loading the map</output>
+        <output id="path"></output>
+        <button id="copy" hidden>Copy saved path</button>
+        <div class="row">
+          <button id="download-draft" disabled>Download draft</button>
+          <button id="open-draft" disabled>Open draft</button>
+        </div>
+        <input id="draft-file" type="file" accept=".json,application/json" aria-label="Select a draft file" hidden>
+      </section>
+      <footer>
+        <span><i class="normal"></i>Normal</span>
+        <span><i class="terrain"></i>Terrain only</span>
+        <span><i class="blocked"></i>Blocked</span>
+      </footer>
+    </aside>
+  </main>
+</body>
+</html>
